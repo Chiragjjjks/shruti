@@ -47,6 +47,8 @@ class LibraryRepository(context: Context) {
             .put("lastPlayed", b.lastPlayed)
             .put("lastRead", b.lastRead)
             .put("finished", b.finished)
+            .put("bundledAudioRemoved", b.bundledAudioRemoved)
+            .put("bundledPdfRemoved", b.bundledPdfRemoved)
         val arr = JSONArray()
         b.chapters.forEach {
             arr.put(JSONObject().put("uri", it.uri).put("title", it.title).put("durationMs", it.durationMs))
@@ -75,6 +77,8 @@ class LibraryRepository(context: Context) {
                 lastPlayed = o.optLong("lastPlayed"),
                 lastRead = o.optLong("lastRead"),
                 finished = o.optBoolean("finished"),
+                bundledAudioRemoved = o.optBoolean("bundledAudioRemoved"),
+                bundledPdfRemoved = o.optBoolean("bundledPdfRemoved"),
             )
         }.getOrDefault(seed)
     }

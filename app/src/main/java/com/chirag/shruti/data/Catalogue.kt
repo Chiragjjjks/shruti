@@ -1,8 +1,31 @@
 package com.chirag.shruti.data
 
-/** The two books this app ships with. Only metadata — the files are yours to add. */
 object Catalogue {
     val books = listOf(
+        summary(
+            id = "ikigai",
+            title = "Ikigai",
+            authors = "Héctor García and Francesc Miralles",
+            description = "Five short chapters about finding reasons to show up: purpose, flow, " +
+                "sustainable movement, relationships, and staying flexible as life changes.",
+            tint = 0xFF5B8DB8,
+        ),
+        summary(
+            id = "seven-secrets-of-shiva",
+            title = "7 Secrets of Shiva",
+            authors = "Devdutt Pattanaik",
+            description = "An introduction to how Pattanaik reads Shiva's many forms: from " +
+                "Bhairava and the household stories to Ardhanari and the cosmic dance.",
+            tint = 0xFF1F8A8C,
+        ),
+        summary(
+            id = "the-mom-test",
+            title = "The Mom Test",
+            authors = "Rob Fitzpatrick",
+            description = "A practical guide to asking better customer questions, following up " +
+                "on real behavior, and distinguishing compliments from useful evidence.",
+            tint = 0xFF9A6246,
+        ),
         Book(
             id = "ikigai",
             title = "Ikigai",
@@ -38,5 +61,20 @@ object Catalogue {
             art = CoverArt.SHIVA,
             tint = 0xFF1F8A8C,
         ),
+    )
+
+    private fun summary(id: String, title: String, authors: String, description: String, tint: Long) = Book(
+        id = "$id-summary",
+        title = "$title · Summary",
+        subtitle = "Original guide, not the full book",
+        authors = authors,
+        narrator = "Synthetic narration",
+        badge = "ORIGINAL SUMMARY",
+        rating = null,
+        ratingsLabel = null,
+        lengthLabel = null,
+        description = description,
+        art = CoverArt.SUMMARY,
+        tint = tint,
     )
 }

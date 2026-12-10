@@ -2,7 +2,9 @@
 
 A personal audiobook player and PDF reader for Android, styled after the Audible app: dark navy UI, a cover carousel, a mini player above the tab bar, and a full-screen player.
 
-It comes set up with two books — **Ikigai** (Héctor García & Francesc Miralles) and **7 Secrets of Shiva** (Devdutt Pattanaik). It includes their details but **not the book files**. You add a PDF and audiobook files you own, either from the app or bundled in at build time.
+The APK includes original summaries of **Ikigai**, **7 Secrets of Shiva**, and **The Mom Test**, each with offline synthetic narration and a matching PDF. Open a **Summary** entry and tap **Listen** or **Read PDF**. No account, download, or import is needed. The summaries are not full books or publisher recordings.
+
+The original Ikigai and 7 Secrets of Shiva library entries are still available for files you bring yourself; their media and progress are separate from the summaries.
 
 ## Features
 
@@ -22,6 +24,8 @@ It comes set up with two books — **Ikigai** (Héctor García & Francesc Mirall
 
 You can also pick audio files or a PDF on their own, from the book page's **⋯** menu.
 
+Use **Remove audio from app** or **Remove PDF from app** in the same menu to hide preloaded summary media. This choice survives a restart. It doesn't shrink the installed APK itself.
+
 > DRM-protected files (Audible `.aax`/`.aaxc`, Kindle) can't be played. Use DRM-free files you're entitled to.
 
 ## Building
@@ -33,6 +37,8 @@ scripts/build-apk.sh          # → dist/Shruti.apk
 ```
 
 To pack files into the APK, see [bundle/README.md](bundle/README.md).
+
+The summary scripts, editorial references, and media generation instructions are in [summaries/](summaries/). Builds use the checked-in audio and PDFs, so they do not need a speech model or the generation tools.
 
 Install on your phone: copy `dist/Shruti.apk` over (or send it to yourself), open it, and allow "Install unknown apps" when asked.
 

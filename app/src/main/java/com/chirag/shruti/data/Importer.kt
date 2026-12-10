@@ -156,7 +156,9 @@ object Importer {
     }
 
     fun removeAudio(context: Context, repo: LibraryRepository, bookId: String) {
-        repo.update(bookId) { it.copy(chapters = emptyList(), chapterIndex = 0, positionMs = 0, finished = false) }
+        repo.update(bookId) {
+            it.copy(chapters = emptyList(), chapterIndex = 0, positionMs = 0, finished = false, bundledAudioRemoved = true)
+        }
         releaseUnusedGrants(context, repo)
     }
 
@@ -177,7 +179,7 @@ object Importer {
 
     fun removePdf(context: Context, repo: LibraryRepository, bookId: String) {
         pdfFile(context, bookId).delete()
-        repo.update(bookId) { it.copy(pdfPath = null, pdfName = null, pdfPage = 0) }
+        repo.update(bookId) { it.copy(pdfPath = null, pdfName = null, pdfPage = 0, bundledPdfRemoved = true) }
     }
 
     /**
@@ -192,7 +194,7 @@ object Importer {
             val top = runCatching { am.list(base)?.toList() }.getOrNull().orEmpty()
             if (top.isEmpty()) continue
             val book = repo.book(seed.id) ?: continue
-            if (book.pdfPath == null || !File(book.pdfPath).exists()) {
+            if (!book.bundledPdfRemoved && (book.pdfPath == null || !File(book.pdfPath).exists())) {
                 top.firstOrNull { ext(it) == "pdf" }?.let { name ->
                     val dest = pdfFile(context, seed.id)
                     copyTo(am.open("$base/$name"), dest)
@@ -206,7 +208,7 @@ object Importer {
                     repo.update(seed.id) { it.copy(coverPath = dest.path) }
                 }
             }
-            if (book.chapters.isEmpty()) {
+            if (!book.bundledAudioRemoved && book.chapters.isEmpty()) {
                 val inAudioDir = runCatching { am.list("$base/audio")?.toList() }.getOrNull().orEmpty()
                     .filter { isAudio(it) }.map { "$base/audio/$it" }
                 val atTop = top.filter { isAudio(it) }.map { "$base/$it" }

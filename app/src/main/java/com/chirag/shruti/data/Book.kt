@@ -1,6 +1,6 @@
 package com.chirag.shruti.data
 
-enum class CoverArt { IKIGAI, SHIVA }
+enum class CoverArt { IKIGAI, SHIVA, SUMMARY }
 
 data class Chapter(
     val uri: String,
@@ -36,6 +36,8 @@ data class Book(
     val lastPlayed: Long = 0,
     val lastRead: Long = 0,
     val finished: Boolean = false,
+    val bundledAudioRemoved: Boolean = false,
+    val bundledPdfRemoved: Boolean = false,
 ) {
     val hasAudio get() = chapters.isNotEmpty()
     val hasPdf get() = pdfPath != null

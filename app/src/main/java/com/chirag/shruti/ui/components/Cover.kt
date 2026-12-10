@@ -70,12 +70,41 @@ fun BookCover(book: Book, modifier: Modifier = Modifier, corner: Dp = 8.dp) {
         } else when (book.art) {
             CoverArt.IKIGAI -> IkigaiCover()
             CoverArt.SHIVA -> ShivaCover()
+            CoverArt.SUMMARY -> SummaryCover(book)
         }
     }
 }
 
 @Composable
 private fun Dp.sp(): TextUnit = with(LocalDensity.current) { this@sp.toSp() }
+
+@Composable
+private fun SummaryCover(book: Book) {
+    BoxWithConstraints(
+        Modifier.fillMaxSize().background(
+            Brush.verticalGradient(listOf(Color(book.tint), Color(0xFF17283C))),
+        ),
+    ) {
+        val coverWidth = maxWidth
+        Canvas(Modifier.fillMaxSize()) {
+            val center = Offset(size.width * 0.92f, size.height * 0.2f)
+            listOf(0.15f, 0.27f, 0.39f).forEach { radius ->
+                drawCircle(Color.White.copy(alpha = 0.2f), size.width * radius, center, style = Stroke(1.dp.toPx()))
+            }
+        }
+        Column(
+            Modifier.fillMaxSize().padding((coverWidth * 0.09f).coerceAtMost(26.dp)),
+        ) {
+            Text("SHRUTI / SUMMARY", color = Color.White, fontWeight = FontWeight.Bold,
+                fontSize = (coverWidth * 0.065f).coerceAtMost(13.dp).sp(), maxLines = 1)
+            Spacer(Modifier.weight(1f))
+            Text(book.title.removeSuffix(" · Summary"), color = Color.White, fontFamily = FontFamily.Serif,
+                fontWeight = FontWeight.Bold, fontSize = (coverWidth * 0.15f).coerceAtMost(39.dp).sp(), maxLines = 3)
+            Spacer(Modifier.weight(1f))
+            Text(book.authors, color = Color.White, fontSize = (coverWidth * 0.074f).coerceAtMost(15.dp).sp(), maxLines = 2)
+        }
+    }
+}
 
 @Composable
 private fun IkigaiCover() {
